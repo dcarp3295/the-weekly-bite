@@ -30,8 +30,6 @@
       color: var(--ink);
       font-family: 'DM Sans', sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
     header {
@@ -42,7 +40,6 @@
       font-size: 9px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--ink);
     }
 
     header .brand {
@@ -54,18 +51,16 @@
     }
 
     main {
-      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 45px 20px 60px;
+      padding: 55px 20px 60px;
     }
 
     .intro {
       text-align: center;
       max-width: 600px;
-      margin-bottom: 32px;
+      margin-bottom: 35px;
     }
 
     .eyebrow {
@@ -150,13 +145,123 @@
       margin: 0;
     }
 
+    /* Podcast section */
+
+    .podcast-section {
+      width: 100%;
+      max-width: 720px;
+      margin-top: 85px;
+    }
+
+    .podcast-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .podcast-eyebrow {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .podcast-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .podcast-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 400px;
+      margin: 15px auto 0;
+    }
+
+    .podcast-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .podcast-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--white);
+      padding: 24px;
+      border-radius: 4px;
+    }
+
+    .podcast-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      color: var(--accent);
+      min-width: 32px;
+    }
+
+    .podcast-content {
+      flex: 1;
+    }
+
+    .podcast-name {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .podcast-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+
+    .podcast-description {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .podcast-link {
+      display: inline-block;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px;
+    }
+
+    .podcast-link:hover {
+      opacity: 0.65;
+    }
+
+    .podcast-footer {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--green);
+      margin-top: 30px;
+    }
+
     footer {
       text-align: center;
       font-size: 8px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--muted);
-      padding: 20px 15px;
+      padding: 30px 15px;
     }
 
     @media (max-width: 600px) {
@@ -187,6 +292,24 @@
       .intro-text {
         font-size: 12px;
       }
+
+      .podcast-section {
+        margin-top: 65px;
+      }
+
+      .podcast-item {
+        padding: 20px 17px;
+        gap: 13px;
+      }
+
+      .podcast-title {
+        font-size: 18px;
+      }
+
+      .podcast-number {
+        font-size: 22px;
+        min-width: 26px;
+      }
     }
   </style>
 </head>
@@ -200,6 +323,7 @@
 
   <main>
 
+    <!-- INTRO -->
     <section class="intro">
       <div class="eyebrow">Your weekly serving of perspective</div>
 
@@ -214,6 +338,7 @@
       </p>
     </section>
 
+    <!-- WEEKLY QUOTE -->
     <section class="quote-card">
       <div class="quote-mark">&ldquo;</div>
 
@@ -232,6 +357,28 @@
       </p>
     </section>
 
+    <!-- PODCAST RECOMMENDATIONS -->
+    <section class="podcast-section">
+
+      <div class="podcast-heading">
+        <div class="podcast-eyebrow">A little more to chew on</div>
+
+        <h2>Go a little deeper.</h2>
+
+        <p>
+          Ten episodes worth listening to.
+          Consider this your playlist for becoming a little better this week.
+        </p>
+      </div>
+
+      <div class="podcast-list" id="podcastList"></div>
+
+      <p class="podcast-footer">
+        A little inspiration goes a long way.
+      </p>
+
+    </section>
+
   </main>
 
   <footer>
@@ -239,6 +386,9 @@
   </footer>
 
   <script>
+
+    // WEEKLY QUOTES
+
     const quotes = [
       "Small steps still move you forward.",
       "You are allowed to grow at your own pace.",
@@ -294,7 +444,76 @@
       "Keep going. Your story isn't finished."
     ];
 
-    // Sunday-based weekly quote rotation
+
+    // PODCAST RECOMMENDATIONS
+    // Replace these sample entries with your curated episodes.
+
+    const podcasts = [
+      {
+        podcast: "The Mel Robbins Podcast",
+        episode: "Episode Recommendation One",
+        description: "A listen for building confidence, changing habits, and getting out of your own way.",
+        url: "https://www.melrobbins.com/podcast/"
+      },
+      {
+        podcast: "The Diary of a CEO",
+        episode: "Episode Recommendation Two",
+        description: "Honest conversations about success, setbacks, purpose, and personal growth.",
+        url: "https://thediaryofaceo.com/"
+      },
+      {
+        podcast: "On Purpose with Jay Shetty",
+        episode: "Episode Recommendation Three",
+        description: "Perspective on relationships, mindset, happiness, and intentional living.",
+        url: "https://jayshetty.me/podcast/"
+      },
+      {
+        podcast: "The Psychology of Your 20s",
+        episode: "Episode Recommendation Four",
+        description: "Insight into navigating life transitions, identity, relationships, and growing up.",
+        url: "https://podcasts.apple.com/us/search?term=the%20psychology%20of%20your%2020s"
+      },
+      {
+        podcast: "Huberman Lab",
+        episode: "Episode Recommendation Five",
+        description: "Tools and conversations about understanding your brain, behavior, and health.",
+        url: "https://www.hubermanlab.com/"
+      },
+      {
+        podcast: "The Happiness Lab",
+        episode: "Episode Recommendation Six",
+        description: "Science-backed ideas for cultivating happiness and making life more meaningful.",
+        url: "https://www.happinesslab.fm/"
+      },
+      {
+        podcast: "We Can Do Hard Things",
+        episode: "Episode Recommendation Seven",
+        description: "Conversations about courage, life's messiness, relationships, and resilience.",
+        url: "https://wecandohardthings.com/"
+      },
+      {
+        podcast: "How I Built This",
+        episode: "Episode Recommendation Eight",
+        description: "Stories about the risks, failures, and breakthroughs behind successful ideas.",
+        url: "https://www.npr.org/series/490248027/how-i-built-this"
+      },
+      {
+        podcast: "The Mindset Mentor",
+        episode: "Episode Recommendation Nine",
+        description: "Short, practical lessons on mindset, motivation, and self-discipline.",
+        url: "https://podcasts.apple.com/us/search?term=the%20mindset%20mentor"
+      },
+      {
+        podcast: "Good Life Project",
+        episode: "Episode Recommendation Ten",
+        description: "Stories and ideas for building a life rooted in meaning, purpose, and connection.",
+        url: "https://goodlifeproject.com/podcast"
+      }
+    ];
+
+
+    // SUNDAY QUOTE ROTATION
+
     const anchor = new Date(2026, 0, 4);
     const today = new Date();
 
@@ -312,6 +531,54 @@
 
     document.getElementById("weeklyQuote").textContent =
       quotes[quoteIndex];
+
+
+    // RENDER PODCASTS
+
+    const podcastList = document.getElementById("podcastList");
+
+    podcasts.forEach((podcast, index) => {
+
+      const item = document.createElement("div");
+      item.className = "podcast-item";
+
+      const number = document.createElement("div");
+      number.className = "podcast-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      const content = document.createElement("div");
+      content.className = "podcast-content";
+
+      const name = document.createElement("div");
+      name.className = "podcast-name";
+      name.textContent = podcast.podcast;
+
+      const title = document.createElement("h3");
+      title.className = "podcast-title";
+      title.textContent = podcast.episode;
+
+      const description = document.createElement("p");
+      description.className = "podcast-description";
+      description.textContent = podcast.description;
+
+      const link = document.createElement("a");
+      link.className = "podcast-link";
+      link.href = podcast.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Explore podcast →";
+
+      content.appendChild(name);
+      content.appendChild(title);
+      content.appendChild(description);
+      content.appendChild(link);
+
+      item.appendChild(number);
+      item.appendChild(content);
+
+      podcastList.appendChild(item);
+    });
+
   </script>
 
 </body>
