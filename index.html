@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Sunday Reset</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2efe9;
+  font-family: Georgia, serif;
+  color: #333;
+  text-align: center;
+}
+
+.card {
+  max-width: 500px;
+  margin: 20px;
+  padding: 40px 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #777;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+}
+
+#quote {
+  font-size: 28px;
+  line-height: 1.5;
+  margin: 35px 0;
+}
+
+.footer {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="subtitle">A WEEKLY MOMENT FOR YOU</div>
+
+  <h1>Your Sunday Reset</h1>
+
+  <div id="quote"></div>
+
+  <div class="footer">
+    A NEW REMINDER EVERY SUNDAY
+  </div>
+</div>
+
+<script>
+const quotes = [
+  "You don't need to have it all figured out. You just need to keep moving.",
+  "Small steps still move you forward.",
+  "Your consistency matters more than your perfection.",
+  "You haven't missed your chance to become who you want to be.",
+  "Make space for the life you're trying to build.",
+  "You are allowed to grow at your own pace.",
+  "The life you want is built one decision at a time.",
+  "Give yourself credit for how far you've come.",
+  "You can begin again as many times as you need.",
+  "Discipline is choosing what you want most over what you want now.",
+  "You are capable of more than your doubts suggest.",
+  "Don't wait to feel ready. Start anyway.",
+  "Protect your peace like it's part of your progress.",
+  "Be proud of the work no one else sees.",
+  "Your future self is rooting for you.",
+  "Progress isn't always loud. Sometimes it's simply showing up.",
+  "You deserve the effort you're asking of yourself.",
+  "You can do hard things, even when they're uncomfortable.",
+  "Comparison steals the joy from your own journey.",
+  "Rest is part of the process, not a reward for exhaustion.",
+  "Choose progress over perfection today.",
+  "You are not behind. Your timeline is your own.",
+  "One bad day does not define your direction.",
+  "Become someone who keeps promises to themselves.",
+  "The next chapter can be better than the last.",
+  "Your habits are quietly shaping your future.",
+  "You don't have to prove anything to anyone but yourself.",
+  "Let today be the day you stop underestimating yourself.",
+  "Focus on what you can control.",
+  "Your effort counts, even when the results aren't visible yet.",
+  "Keep going. The small things add up.",
+  "You can be a work in progress and still be proud.",
+  "Don't let fear make your decisions for you.",
+  "A little courage can change the direction of your life.",
+  "You are worthy of the goals you dream about.",
+  "Start where you are. Use what you have.",
+  "Your only competition is who you were yesterday.",
+  "Make your wellbeing a priority, not an afterthought.",
+  "You don't need permission to change your life.",
+  "The best time to invest in yourself is now.",
+  "Be patient with the person you're becoming.",
+  "Choose the uncomfortable growth over comfortable stagnation.",
+  "You have survived every version of hard so far.",
+  "Believe in the possibility of a better day.",
+  "Consistency creates confidence.",
+  "You can reset without giving up.",
+  "Your dreams deserve a plan and your effort.",
+  "Give yourself the same grace you give others.",
+  "Every day is an opportunity to move closer.",
+  "Don't shrink your goals to fit your fears.",
+  "Keep building the life that feels like yours."
+];
+
+// Sunday anchor date
+const anchor = new Date(2026, 0, 4);
+const today = new Date();
+
+// Reset both dates to local midnight
+anchor.setHours(0, 0, 0, 0);
+today.setHours(0, 0, 0, 0);
+
+// Calculate weeks since anchor Sunday
+const daysSinceAnchor = Math.floor(
+  (today - anchor) / (1000 * 60 * 60 * 24)
+);
+
+const weekNumber = Math.floor(daysSinceAnchor / 7);
+
+// Rotate through quotes
+const quoteIndex = ((weekNumber % quotes.length) + quotes.length) % quotes.length;
+
+document.getElementById("quote").textContent =
+  "“" + quotes[quoteIndex] + "”";
+</script>
+
+</body>
+</html>
