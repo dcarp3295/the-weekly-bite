@@ -2,338 +2,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f5f0">
-<meta name="description" content="One quote, one reminder, and a fresh perspective every week.">
-<title>The Weekly Bite</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Weekly Bite</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --background: #f7f5f0;
-  --ink: #252b24;
-  --muted: #77786f;
-  --green: #465b48;
-  --accent: #d9a16b;
-  --card: #ffffff;
-}
+  <style>
+    :root {
+      --background: #f7f5f0;
+      --ink: #252b24;
+      --muted: #77786f;
+      --green: #465b48;
+      --accent: #d9a16b;
+      --white: #ffffff;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-}
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-.page {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-}
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 4%;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
 
-nav {
-  width: 100%;
-  padding: 26px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    header .brand {
+      font-weight: 600;
+    }
 
-.logo {
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  font-size: 14px;
-}
+    header .header-note {
+      color: var(--muted);
+    }
 
-.nav-note {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 45px 20px 60px;
+    }
 
-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px 70px;
-}
+    .intro {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
 
-.container {
-  width: 100%;
-  max-width: 760px;
-  text-align: center;
-}
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--green);
-  margin-bottom: 25px;
-}
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(55px, 8vw, 82px);
+      font-weight: 500;
+      line-height: 0.95;
+      margin: 0;
+      letter-spacing: -3px;
+    }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 10vw, 100px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -3px;
-  margin: 0;
-}
+    h1 .bite {
+      display: block;
+      font-style: italic;
+      color: var(--green);
+      margin-top: 5px;
+    }
 
-h1 span {
-  font-style: italic;
-  color: var(--green);
-}
+    .intro-text {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 370px;
+      margin: 22px auto 0;
+    }
 
-.intro {
-  margin: 25px auto 45px;
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.8;
-  max-width: 430px;
-}
+    .quote-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 5px;
+      padding: 48px 42px 38px;
+      text-align: center;
+      box-shadow: 0 12px 45px rgba(40, 40, 30, 0.025);
+    }
 
-.quote-card {
-  background: var(--card);
-  border-radius: 6px;
-  padding: 60px 55px 48px;
-  box-shadow: 0 12px 50px rgba(37, 43, 36, 0.04);
-  position: relative;
-}
+    .quote-mark {
+      color: var(--accent);
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 22px;
+    }
 
-.quote-mark {
-  font-family: 'Playfair Display', serif;
-  font-size: 65px;
-  line-height: .7;
-  color: var(--accent);
-  margin-bottom: 25px;
-}
+    .quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0;
+    }
 
-#quote {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 5vw, 42px);
-  line-height: 1.4;
-  font-weight: 500;
-  margin: 0 auto;
-  max-width: 620px;
-  transition: opacity .35s ease;
-}
+    .quote-label {
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 24px;
+    }
 
-.quote-meta {
-  margin-top: 35px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+    .divider {
+      width: 26px;
+      height: 1px;
+      background: var(--accent);
+      margin: 25px auto;
+    }
 
-.divider {
-  width: 40px;
-  height: 1px;
-  background: var(--accent);
-  margin: 35px auto;
-}
+    .closing {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--green);
+      margin: 0;
+    }
 
-.closing {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 21px;
-  color: var(--green);
-  line-height: 1.7;
-}
+    footer {
+      text-align: center;
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 20px 15px;
+    }
 
-.closing-small {
-  font-family: 'DM Sans', sans-serif;
-  font-style: normal;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 12px;
-}
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 5%;
+      }
 
-footer {
-  padding: 25px 20px 35px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
+      main {
+        padding: 35px 18px 45px;
+      }
 
-@media (max-width: 600px) {
-  nav {
-    padding: 22px 6%;
-  }
+      .eyebrow {
+        letter-spacing: 3px;
+      }
 
-  .nav-note {
-    font-size: 10px;
-  }
+      h1 {
+        font-size: 60px;
+      }
 
-  main {
-    padding: 45px 20px 50px;
-  }
+      .quote-card {
+        padding: 38px 24px 32px;
+      }
 
-  h1 {
-    letter-spacing: -2px;
-  }
+      .quote {
+        font-size: 25px;
+      }
 
-  .intro {
-    margin: 20px auto 35px;
-  }
-
-  .quote-card {
-    padding: 42px 25px 35px;
-  }
-
-  #quote {
-    font-size: 30px;
-  }
-
-  .quote-mark {
-    font-size: 52px;
-  }
-
-  .closing {
-    font-size: 19px;
-  }
-}
-</style>
+      .intro-text {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="page">
 
-<nav>
-  <div class="logo">THE WEEKLY BITE.</div>
-  <div class="nav-note">A LITTLE SOMETHING FOR YOU</div>
-</nav>
+  <header>
+    <div class="brand">The Weekly Bite.</div>
+    <div class="header-note">A little something for you</div>
+  </header>
 
-<main>
-  <div class="container">
+  <main>
 
-    <div class="eyebrow">Your weekly serving of perspective</div>
+    <section class="intro">
+      <div class="eyebrow">Your weekly serving of perspective</div>
 
-    <h1>The Weekly<br><span>Bite.</span></h1>
+      <h1>
+        The Weekly
+        <span class="bite">Bite.</span>
+      </h1>
 
-    <p class="intro">
-      A little motivation. A little perspective.
-      One reminder to take with you into the week ahead.
-    </p>
+      <p class="intro-text">
+        A little motivation. A little perspective. One reminder to take
+        with you into the week ahead.
+      </p>
+    </section>
 
-    <div class="quote-card">
+    <section class="quote-card">
+      <div class="quote-mark">&ldquo;</div>
 
-      <div class="quote-mark">“</div>
+      <h2 class="quote" id="weeklyQuote">
+        Loading your weekly bite...
+      </h2>
 
-      <div id="quote">
-        A little reminder is on its way.
-      </div>
-
-      <div class="quote-meta">
+      <p class="quote-label">
         A reminder for the week ahead
-      </div>
+      </p>
 
       <div class="divider"></div>
 
-      <div class="closing">
+      <p class="closing">
         See you next week for your next bite.
-      </div>
+      </p>
+    </section>
 
+  </main>
 
+  <footer>
+    A fresh bite every Sunday · Take what you need.
+  </footer>
 
-  </div>
-</main>
+  <script>
+    const quotes = [
+      "Small steps still move you forward.",
+      "You are allowed to grow at your own pace.",
+      "Your consistency matters more than your perfection.",
+      "Don't let the fear of starting keep you from beginning.",
+      "You can do hard things.",
+      "Progress is progress, no matter how small.",
+      "Be proud of how far you've come.",
+      "The best time to start is the moment you decide.",
+      "You don't have to have it all figured out.",
+      "Focus on what you can control.",
+      "A bad day doesn't mean a bad life.",
+      "Give yourself the same grace you give others.",
+      "Your future is built by what you do today.",
+      "You are capable of more than you think.",
+      "Make room for the things that make you feel alive.",
+      "Discipline is choosing what you want most over what you want now.",
+      "You don't need permission to change your life.",
+      "Be where your feet are.",
+      "Comparison steals the joy from your own journey.",
+      "Keep showing up for yourself.",
+      "You are not behind. You are on your own timeline.",
+      "Every day is another opportunity to begin again.",
+      "The uncomfortable things often lead to the most growth.",
+      "You don't need to be perfect to be worthy.",
+      "Choose progress over excuses.",
+      "Your dreams deserve a plan and your effort.",
+      "What you practice becomes who you are.",
+      "Let go of what you cannot change.",
+      "Rest is productive, too.",
+      "You can be a work in progress and still be proud.",
+      "Don't underestimate the power of a small decision.",
+      "You deserve a life that excites you.",
+      "Your only competition is who you were yesterday.",
+      "Be intentional about where you spend your energy.",
+      "You are stronger than the moment you're in.",
+      "Sometimes the next step is simply believing you can.",
+      "Growth doesn't always look like forward motion.",
+      "You don't have to earn your rest.",
+      "Make the choice your future self will thank you for.",
+      "Start before you're ready.",
+      "You have survived every difficult day so far.",
+      "Your mindset can change your direction.",
+      "Do it for the version of yourself you're becoming.",
+      "Nothing changes if nothing changes.",
+      "You can always take a new direction.",
+      "Don't forget to enjoy the life you're working so hard to build.",
+      "Be intentional. Be present. Be kind.",
+      "A little courage can change everything.",
+      "You are worthy of the effort it takes to grow.",
+      "The most important promises are the ones you make to yourself.",
+      "Take the leap. You can figure out the landing.",
+      "Keep going. Your story isn't finished."
+    ];
 
-<footer>
-  A FRESH BITE EVERY SUNDAY &nbsp;·&nbsp; TAKE WHAT YOU NEED.
-</footer>
+    // Sunday-based weekly quote rotation
+    const anchor = new Date(2026, 0, 4);
+    const today = new Date();
 
-</div>
+    anchor.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
 
-<script>
-const quotes = [
-  "You don't need to have it all figured out. You just need to keep moving.",
-  "Small steps still move you forward.",
-  "Your consistency matters more than your perfection.",
-  "You haven't missed your chance to become who you want to be.",
-  "Make space for the life you're trying to build.",
-  "You are allowed to grow at your own pace.",
-  "The life you want is built one decision at a time.",
-  "Give yourself credit for how far you've come.",
-  "You can begin again as many times as you need.",
-  "Discipline is choosing what you want most over what you want now.",
-  "You are capable of more than your doubts suggest.",
-  "Don't wait to feel ready. Start anyway.",
-  "Protect your peace like it's part of your progress.",
-  "Be proud of the work no one else sees.",
-  "Your future self is rooting for you.",
-  "Progress isn't always loud. Sometimes it's simply showing up.",
-  "You deserve the effort you're asking of yourself.",
-  "You can do hard things, even when they're uncomfortable.",
-  "Comparison steals the joy from your own journey.",
-  "Rest is part of the process, not a reward for exhaustion.",
-  "Choose progress over perfection today.",
-  "You are not behind. Your timeline is your own.",
-  "One bad day does not define your direction.",
-  "Become someone who keeps promises to themselves.",
-  "The next chapter can be better than the last.",
-  "Your habits are quietly shaping your future.",
-  "You don't have to prove anything to anyone but yourself.",
-  "Let today be the day you stop underestimating yourself.",
-  "Focus on what you can control.",
-  "Your effort counts, even when the results aren't visible yet.",
-  "Keep going. The small things add up.",
-  "You can be a work in progress and still be proud.",
-  "Don't let fear make your decisions for you.",
-  "A little courage can change the direction of your life.",
-  "You are worthy of the goals you dream about.",
-  "Start where you are. Use what you have.",
-  "Your only competition is who you were yesterday.",
-  "Make your wellbeing a priority, not an afterthought.",
-  "You don't need permission to change your life.",
-  "The best time to invest in yourself is now.",
-  "Be patient with the person you're becoming.",
-  "Choose the uncomfortable growth over comfortable stagnation.",
-  "You have survived every version of hard so far.",
-  "Believe in the possibility of a better day.",
-  "Consistency creates confidence.",
-  "You can reset without giving up.",
-  "Your dreams deserve a plan and your effort.",
-  "Give yourself the same grace you give others.",
-  "Every day is an opportunity to move closer.",
-  "Don't shrink your goals to fit your fears.",
-  "Keep building the life that feels like yours."
-];
+    const daysSinceAnchor = Math.floor(
+      (today - anchor) / (1000 * 60 * 60 * 24)
+    );
 
-// Anchor Sunday: January 4, 2026
-const anchor = new Date(2026, 0, 4);
-const today = new Date();
+    const weekNumber = Math.floor(daysSinceAnchor / 7);
 
-anchor.setHours(0, 0, 0, 0);
-today.setHours(0, 0, 0, 0);
+    const quoteIndex =
+      ((weekNumber % quotes.length) + quotes.length) % quotes.length;
 
-const daysSinceAnchor = Math.floor(
-  (today - anchor) / (1000 * 60 * 60 * 24)
-);
-
-const weekNumber = Math.floor(daysSinceAnchor / 7);
-
-const quoteIndex =
-  ((weekNumber % quotes.length) + quotes.length) % quotes.length;
-
-document.getElementById("quote").textContent =
-  quotes[quoteIndex];
-</script>
+    document.getElementById("weeklyQuote").textContent =
+      quotes[quoteIndex];
+  </script>
 
 </body>
 </html>
